@@ -8,7 +8,7 @@ const app = express()
 dotenv.config()
 
 app.use(express.json())
-app.use('/saloonUser/', userRoute)
+app.use('/saloon/', userRoute)
 
 mongoose.connect(process.env.MONGODB_URL).then(() => {
   console.log('Mongo DataBase Connected successfully...')
