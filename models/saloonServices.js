@@ -5,30 +5,37 @@ const serviceSchema = new mongoose.Schema({
     type: String,
     required: true,
     trim: true,
-    maxlength: 100,
+  },
+  category: {
+    type: String,
+    enum: ['Hair', 'Color', 'Skin', 'Nails'],
+    required: true,
   },
   description: {
     type: String,
-    trim: true,
-    default: null,
-  },
-  durationMinutes: {
-    type: Number,
     required: true,
-    minlength: 4,
+    trim: true,
+  },
+  imageUrl: {
+    type: String,
   },
   price: {
     type: Number,
     required: true,
-    minlength: 4,
+    min: 0,
   },
-  isActive: {
+  durationMin: {
+    type: Number,
+    required: true,
+    min: 6,
+  },
+  featured: {
+    type: Boolean,
+    default: false,
+  },
+  activeAt: {
     type: Boolean,
     default: true,
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now,
   },
 })
 

@@ -4,6 +4,7 @@ const mongoose = require('mongoose')
 const userRoute = require('./routes/saloonUserRoutes')
 
 const app = express()
+app.use(express.json())
 
 dotenv.config()
 
