@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
   userName: {
     type: String,
     required: true,
-    minlength: 20,
+    minlength: 4,
   },
   email: {
     type: String,
@@ -16,7 +16,7 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
-    minlength: 10,
+    minlength: 5,
   },
   role: {
     type: String,
@@ -27,7 +27,7 @@ const userSchema = new mongoose.Schema({
   phone: {
     type: String,
     required: true,
-    minlength: 20,
+    minlength: 10,
     default: null,
   },
   isActive: {
