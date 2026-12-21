@@ -36,7 +36,41 @@ const createSaloonServices = async (req, res) => {
 // Get All Saloon services
 const getAllServices = async (req, res) => {
   try {
-    const service = await saloonService.find()
+    // Buiild by filter some executive like price, category and duration of saloon Timing
+    const filter = {}
+    if (req.query.minPrice) {
+      filter.price = {...filter.price, $gte: Number(req.query.minPrice)}
+      console.log(filter)
+    }
+    if (req.query.maxPrice) {
+      filter.price = {...filter.price, $lte: Number(req.query.maxPrice)}
+      console.log(filter)
+    }
+    if (req.query.durationMin) {
+      filter.durationMin = {
+        ...filter.durationMin,
+        $gt: Number(req.query.durationMin),
+      }
+      console.log(filter)
+    }
+    if (req.query.category) {
+      filter.category = req.query.category
+      console.log(req.query.category)
+    }
+
+    // Biuld a search Functionality
+    if (req.query.search) {
+      filter.name = {$regex: req.query.search, $options: 'i'}
+      console.log(filter)
+    }
+
+    let sortObj = {}
+    if (req.query.sortBy) {
+      const order = req.query.order === 'desc' ? -1 : 1
+      sortObj[req.query.sortBy] = order
+    }
+
+    const service = await saloonService.find(filter).sort(sortObj)
     res.status(200).json({
       count: service.length,
       service,

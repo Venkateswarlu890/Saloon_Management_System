@@ -1,1 +1,1 @@
-{"ignoredFilesOrFolders":[],"openFiles":["myproject/server.js","myproject/.env","myproject/routes/saloonRoutes.js","myproject/controllers/createStylistController.js"],"fileToBeOpened":"myproject/controllers/createServiceController.js"}
+{"ignoredFilesOrFolders":[],"openFiles":["myproject/server.js","myproject/routes/saloonRoutes.js","myproject/models/saloonServices.js"],"fileToBeOpened":"myproject/controllers/createServiceController.js"}
