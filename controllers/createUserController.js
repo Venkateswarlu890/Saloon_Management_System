@@ -1,25 +1,5 @@
 const saloonUser = require('../models/saloonUsers')
 
-// create a saloon user Schema
-const createUser = async (req, res) => {
-  try {
-    const {userName, email, password, role, phone, isActive} = req.body
-    const user = new saloonUser({
-      userName,
-      email,
-      password,
-      role,
-      phone,
-      isActive,
-    })
-    const userSaved = await user.save()
-    res.status(201).json(userSaved)
-  } catch (err) {
-    console.log(err)
-    res.status(400).json({Message: err.Message})
-  }
-}
-
 // Get All Saloon users
 const getAllUsers = async (req, res) => {
   try {
@@ -80,4 +60,4 @@ const deleteUser = async (req, res) => {
   }
 }
 
-module.exports = {createUser, getAllUsers, getUserById, updateUser, deleteUser}
+module.exports = {getAllUsers, getUserById, updateUser, deleteUser}

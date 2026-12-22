@@ -3,12 +3,13 @@ const router = express.Router()
 
 // Showing controller by saloon Users
 const {
-  createUser,
   getAllUsers,
   getUserById,
   updateUser,
   deleteUser,
 } = require('../controllers/createUserController')
+
+const {registerUser, loginUser} = require('../controllers/authController')
 
 // Showing controller by saloon Services
 const {
@@ -27,26 +28,28 @@ const {
   updateSaloonStylish,
   deleteSaloonStylist,
 } = require('../controllers/createStylistController')
+const authenticateToken = require('../middlewares/authenticateToken')
 
 // Showing routes by saloon Users
-router.post('/add-user/', createUser)
+router.post('/Register/', registerUser)
+router.post('/Login/', loginUser)
 router.get('/users/', getAllUsers)
 router.get('/users/:id', getUserById)
 router.put('/users/:id', updateUser)
 router.delete('/users/:id', deleteUser)
 
 // Showing routes All Services
-router.post('/add-service/', createSaloonServices)
-router.get('/service/', getAllServices)
-router.get('/service/:id', getServiceById)
-router.put('/service/:id', updateServiceById)
-router.delete('/service/:id', deleteServiceById)
+router.post('/add-service/', authenticateToken, createSaloonServices)
+router.get('/service/', authenticateToken, getAllServices)
+router.get('/service/:id', authenticateToken, getServiceById)
+router.put('/service/:id', authenticateToken, updateServiceById)
+router.delete('/service/:id', authenticateToken, deleteServiceById)
 
 // Showing Routes All Stylists
-router.post('/add-stylist/', createSaloonStylist)
-router.get('/stylists/', getAllSaloonStylist)
-router.get('/stylists/:id', getSaloonStylishById)
-router.put('/stylists/:id', updateSaloonStylish)
-router.delete('/stylists/:id', deleteSaloonStylist)
+router.post('/add-stylist/', authenticateToken, createSaloonStylist)
+router.get('/stylists/', authenticateToken, getAllSaloonStylist)
+router.get('/stylists/:id', authenticateToken, getSaloonStylishById)
+router.put('/stylists/:id', authenticateToken, updateSaloonStylish)
+router.delete('/stylists/:id', authenticateToken, deleteSaloonStylist)
 
 module.exports = router

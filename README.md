@@ -2,7 +2,7 @@
 
 # Terra & Co – Salon Management System
 
-A salon booking web app where customers can browse services, choose a stylist, book appointments, and manage their profile and history.
+A salon booking web app where customers can browse services, choose a stylist, and manage their profile and history.
 
 ## Pages
 - **Home** – hero section and featured services
@@ -12,7 +12,7 @@ A salon booking web app where customers can browse services, choose a stylist, b
 - **Login / Create Account** – split-screen auth pages
 
 ## Tech Stack
-- Frontend: React.js, CSS (or Tailwind)
+- Frontend: React.js, CSS
 - Backend: Node.js, Express.js
 - Database: MongoDB / ODM Library
 
