@@ -28,7 +28,10 @@ const {
   updateSaloonStylish,
   deleteSaloonStylist,
 } = require('../controllers/createStylistController')
+
+// Token Authorization and RABC
 const authenticateToken = require('../middlewares/authenticateToken')
+const authorizeRoles = require('../middlewares/roleAuthorization')
 
 // Showing routes by saloon Users
 router.post('/Register/', registerUser)
@@ -39,7 +42,12 @@ router.put('/users/:id', updateUser)
 router.delete('/users/:id', deleteUser)
 
 // Showing routes All Services
-router.post('/add-service/', authenticateToken, createSaloonServices)
+router.post(
+  '/add-service/',
+  authenticateToken,
+  authorizeRoles(['Admin']),
+  createSaloonServices,
+)
 router.get('/service/', authenticateToken, getAllServices)
 router.get('/service/:id', authenticateToken, getServiceById)
 router.put('/service/:id', authenticateToken, updateServiceById)

@@ -34,9 +34,13 @@ const loginUser = async (req, res) => {
   if (!isPasswordMatch) {
     return res.status(400).json("Password doesn't Match.")
   }
-  const jwtToken = await jwt.sign({username: user.username}, process.env.JWT_SECRET, {
-    expiresIn: '3h',
-  })
+  const jwtToken = await jwt.sign(
+    {username: user.username},
+    process.env.JWT_SECRET,
+    {
+      expiresIn: '3h',
+    },
+  )
   res.send({jwtToken})
 }
 

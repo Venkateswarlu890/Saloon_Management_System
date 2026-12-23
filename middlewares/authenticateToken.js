@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken')
 
 const authenticateToken = (req, res, next) => {
+  console.log('JWT Token Sign and Verified Here and moved to RABC')
   const authHeader = req.header('Authorization')
   const token = authHeader?.split(' ')[1]
   if (!token) {
